@@ -1,12 +1,12 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from schemas import MeetingIn, TaskUpdate
+
 from db import get_db
 from llm import extract_meeting
-from schemas import MeetingIn
+from schemas import MeetingIn, TaskUpdate
 
-app = FastAPI(title="MeetingMind AI", version="0.2")
+app = FastAPI(title="MeetingMind AI", version="0.3")
 
 
 @app.get("/")
@@ -22,13 +22,11 @@ def health(db: Session = Depends(get_db)):
 
 @app.post("/meetings")
 def create_meeting(meeting: MeetingIn, db: Session = Depends(get_db)):
-    # 1. Extraction IA
     try:
         result = extract_meeting(meeting.transcript, meeting.meeting_date)
     except Exception as e:
         raise HTTPException(status_code=502, detail=f"Erreur LLM : {e}")
 
-    # 2. Sauvegarde de la réunion
     meeting_id = db.execute(
         text("""INSERT INTO meetings (title, meeting_date, transcript, summary)
                 VALUES (:title, :date, :transcript, :summary) RETURNING id"""),
@@ -36,14 +34,12 @@ def create_meeting(meeting: MeetingIn, db: Session = Depends(get_db)):
          "transcript": meeting.transcript, "summary": result.summary},
     ).scalar()
 
-    # 3. Sauvegarde des décisions
     for d in result.decisions:
         db.execute(
             text("INSERT INTO decisions (meeting_id, text) VALUES (:mid, :t)"),
             {"mid": meeting_id, "t": d},
         )
 
-    # 4. Sauvegarde des tâches
     for t in result.tasks:
         db.execute(
             text("""INSERT INTO tasks (meeting_id, description, owner, deadline)
@@ -53,6 +49,31 @@ def create_meeting(meeting: MeetingIn, db: Session = Depends(get_db)):
         )
 
     db.commit()
+    return {"meeting_id": meeting_id, **result.model_dump()}
+
+
+@app.get("/meetings")
+def list_meetings(db: Session = Depends(get_db)):
+    rows = db.execute(
+        text("SELECT id, title, meeting_date, status FROM meetings ORDER BY created_at DESC")
+    ).mappings().all()
+    return list(rows)
+
+
+@app.get("/meetings/{meeting_id}")
+def get_meeting(meeting_id: int, db: Session = Depends(get_db)):
+    meeting = db.execute(
+        text("SELECT * FROM meetings WHERE id = :id"), {"id": meeting_id}
+    ).mappings().first()
+    if not meeting:
+        raise HTTPException(status_code=404, detail="Réunion introuvable")
+    decisions = db.execute(
+        text("SELECT id, text FROM decisions WHERE meeting_id = :id"), {"id": meeting_id}
+    ).mappings().all()
+    tasks = db.execute(
+        text("SELECT * FROM tasks WHERE meeting_id = :id ORDER BY id"), {"id": meeting_id}
+    ).mappings().all()
+    return {**meeting, "decisions": list(decisions), "tasks": list(tasks)}
 
 
 @app.get("/tasks")

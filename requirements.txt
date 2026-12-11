@@ -3,4 +3,9 @@ uvicorn[standard]
 sqlalchemy
 psycopg2-binary
 python-dotenv
-pydanticgroq
+pydantic
+groq
+streamlit
+requests
+pandas
+pypdf

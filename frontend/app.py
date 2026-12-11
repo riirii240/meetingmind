@@ -3,6 +3,7 @@ from datetime import date
 import pandas as pd
 import requests
 import streamlit as st
+from pypdf import PdfReader
 
 API = "http://127.0.0.1:8000"
 STATUSES = ["todo", "in_progress", "done"]
@@ -15,6 +16,14 @@ def api_get(path):
     r = requests.get(API + path, timeout=30)
     r.raise_for_status()
     return r.json()
+
+
+def read_uploaded(file):
+    """Lit un .txt ou extrait le texte d'un .pdf."""
+    if file.name.lower().endswith(".pdf"):
+        reader = PdfReader(file)
+        return "\n".join((page.extract_text() or "") for page in reader.pages)
+    return file.read().decode("utf-8", errors="ignore")
 
 
 def clean(v):
@@ -59,13 +68,22 @@ if page == "➕ Nouvelle réunion":
     with st.form("new_meeting"):
         title = st.text_input("Titre de la réunion", placeholder="Réunion projet...")
         meeting_date = st.date_input("Date de la réunion", value=date.today())
-        uploaded = st.file_uploader("Importer une transcription (.txt)", type=["txt"])
+        uploaded = st.file_uploader(
+            "Importer une transcription (.txt ou .pdf)", type=["txt", "pdf"]
+        )
         transcript = st.text_area("… ou coller la transcription ici", height=250)
         submitted = st.form_submit_button("🧠 Analyser avec l'IA", type="primary")
 
     if submitted:
         if uploaded is not None:
-            transcript = uploaded.read().decode("utf-8")
+            transcript = read_uploaded(uploaded)
+            if not transcript.strip():
+                st.error("Aucun texte trouvé dans ce fichier. S'il s'agit d'un PDF "
+                         "scanné (une image), il faut d'abord le passer en OCR.")
+                st.stop()
+            with st.expander(f"Texte extrait de « {uploaded.name} »"):
+                st.text(transcript)
+
         if not title or not transcript.strip():
             st.error("Le titre et la transcription sont obligatoires.")
         else:
@@ -74,7 +92,7 @@ if page == "➕ Nouvelle réunion":
                     f"{API}/meetings",
                     json={"title": title, "meeting_date": meeting_date.isoformat(),
                           "transcript": transcript},
-                    timeout=120,
+                    timeout=180,
                 )
             if r.status_code != 200:
                 st.error(f"Erreur {r.status_code} : {r.text}")
@@ -90,7 +108,7 @@ if page == "➕ Nouvelle réunion":
                 st.subheader("Tâches extraites")
                 if res["tasks"]:
                     st.dataframe(pd.DataFrame(res["tasks"]), hide_index=True,
-                                 use_container_width=True)
+                                 width="stretch")
                 else:
                     st.info("Aucune tâche détectée.")
 
@@ -135,7 +153,7 @@ elif page == "📋 Réunions":
         df,
         key=f"editor_{mid}",
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         column_config={
             "id": st.column_config.NumberColumn("ID", disabled=True),
             "description": st.column_config.TextColumn("Tâche", width="large"),
@@ -207,7 +225,7 @@ else:
     st.dataframe(
         view[["meeting_title", "description", "owner", "deadline", "status", "en_retard"]],
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
         column_config={
             "meeting_title": "Réunion",
             "description": "Tâche",

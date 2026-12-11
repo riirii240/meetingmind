@@ -34,6 +34,8 @@ RÈGLES STRICTES :
    calcule la date à partir de la date de la réunion fournie.
 5. Une décision = un choix acté par le groupe. Une tâche = une action à faire.
 6. Rédige le résumé, les décisions et les tâches en français.
+7. Liste TOUTES les actions à réaliser mentionnées, même si personne n'est désigné
+   ou si l'attribution est reportée ("on verra qui plus tard") : dans ce cas owner = null.
 """
 
 
