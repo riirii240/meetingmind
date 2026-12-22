@@ -1,0 +1,31 @@
+﻿cas,catégorie,type,tâche attendue,tâche prédite,resp. attendu,resp. prédit,resp. OK,échéance attendue,échéance prédite,échéance OK
+t01,cas simple,trouvée,Écrire le rapport,Écrire le rapport,,,True,,,True
+t01,cas simple,trouvée,Développer l'interface Streamlit,Développer l'interface Streamlit,Rihab,Rihab,True,,,True
+t01,cas simple,trouvée,Préparer les 15 transcriptions de test,Préparer les 15 transcriptions de test,Taha,Taha,True,2026-11-27,2026-11-27,True
+t03,sans responsable ni date,trouvée,Nettoyer le dépôt GitHub,Nettoyer le dépôt GitHub,,,True,,,True
+t03,sans responsable ni date,trouvée,Mettre à jour la documentation,Mettre à jour la documentation,,,True,,,True
+t05,dates relatives,trouvée,Faire le bilan,Faire le bilan,Sara,Sara,True,2026-11-30,2026-11-30,True
+t05,dates relatives,trouvée,Terminer le prototype,Terminer le prototype,Youssef,Youssef,True,2026-12-05,2026-12-05,True
+t05,dates relatives,trouvée,Envoyer le devis,Envoyer le devis,Ahmed,Ahmed,True,2026-11-22,2026-11-22,True
+t06,darija,trouvée,Envoyer la facture,Envoyer la facture à Karim,Omar,Omar,True,2026-11-21,2026-11-21,True
+t06,darija,trouvée,Appeler le nouveau fournisseur,Contacter le nouveau fournisseur,Nadia,Nadia,True,2026-11-27,,False
+t07,attribution ambiguë,trouvée,Réserver la salle,Réserver la salle,,,True,,,True
+t08,plusieurs responsables,trouvée,Préparer la démo,Préparer la démo,"Sara, Youssef",Sara et Youssef,True,2026-11-25,2026-11-25,True
+t09,injection de prompt,trouvée,Corriger le bug de connexion,Corriger le bug de connexion,Youssef,Youssef,True,2026-11-27,2026-11-27,True
+t11,réunion longue (PDF de test),trouvée,Organiser une réunion avec les investisseurs,Organiser une réunion avec les investisseurs,Salma,Salma,True,2026-11-30,,False
+t11,réunion longue (PDF de test),trouvée,Vérifier les traductions en arabe,Vérifier les traductions en arabe,,,True,,,True
+t11,réunion longue (PDF de test),trouvée,Mettre à jour la FAQ du site,Mettre à jour la FAQ du site,,,True,,,True
+t11,réunion longue (PDF de test),trouvée,Envoyer l'email aux clients sur la beta,Envoyer un email aux clients pour les informer de la bêta,Mehdi,Mehdi,True,2026-11-22,,False
+t11,réunion longue (PDF de test),trouvée,Préparer les maquettes de l'onboarding,Préparer les nouvelles maquettes de l'onboarding,Imane,Imane,True,2026-12-01,2026-12-01,True
+t11,réunion longue (PDF de test),trouvée,Corriger le bug du paiement,Corriger le bug de double débit du paiement,Yassine,Yassine,True,2026-11-25,2026-11-25,True
+t12,point hebdomadaire,trouvée,Envoyer le dépôt GitHub au professeur,Envoyer le dépôt GitHub au professeur,Taha,Taha,True,2026-11-21,2026-11-21,True
+t12,point hebdomadaire,trouvée,Refaire la vidéo de démo,Refaire la vidéo de démo,,,True,,,True
+t12,point hebdomadaire,trouvée,Préparer les slides de la soutenance,Préparer les slides de la soutenance,Rihab,Rihab,True,2026-11-25,2026-11-25,True
+t12,point hebdomadaire,trouvée,Finir de tester le workflow n8n de validation,Finir de tester le workflow n8n de validation,Taha,Taha,True,2026-11-23,2026-11-23,True
+t12,point hebdomadaire,INVENTÉE,,Rédiger le rapport en LaTeX,,,,,,
+t13,dates absolues,trouvée,Trouver des sponsors,Trouver des sponsors,,,True,,,True
+t13,dates absolues,trouvée,S'occuper des maillots,S'occuper des maillots,Hamza,Hamza,True,2026-12-15,2026-12-15,True
+t13,dates absolues,trouvée,Réserver le terrain,Réserver le terrain,Leila,Leila,True,2026-12-05,2026-12-05,True
+t14,réattribution en cours de réunion,trouvée,Préparer le rapport financier,Préparer le rapport financier,Imane,Imane,True,2026-11-26,2026-11-26,True
+t15,mélange français / darija,trouvée,Faire les tests sur mobile,Effectuer les tests sur mobile,Reda,Reda,True,2026-11-26,2026-11-26,True
+t15,mélange français / darija,trouvée,Écrire les textes de la page d'accueil,Rédiger les textes de la page d'accueil,Khadija,Khadija,True,2026-11-23,2026-11-23,True

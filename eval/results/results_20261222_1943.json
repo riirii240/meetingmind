@@ -1,0 +1,1894 @@
+[
+  {
+    "model": "openai/gpt-oss-120b",
+    "summary": {
+      "tasks_expected": 29,
+      "tasks_predicted": 34,
+      "task_precision": 0.8529411764705882,
+      "task_recall": 1.0,
+      "task_f1": 0.9206349206349206,
+      "owner_accuracy": 0.9655172413793104,
+      "deadline_accuracy": 0.8620689655172413,
+      "invented_task_rate": 0.14705882352941177,
+      "invented_field_rate": 0.0,
+      "invented_fields": 0,
+      "null_fields": 17,
+      "decision_precision": 0.47058823529411764,
+      "decision_recall": 1.0,
+      "decision_f1": 0.6399999999999999,
+      "latency_avg": 3.156813810266734,
+      "failures": 0
+    },
+    "cases": [
+      {
+        "id": "t01",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, le groupe a choisi d’utiliser le modèle Groq comme LLM. Taha a été chargé de préparer quinze transcriptions de test avant le vendredi 27 novembre 2026. Rihab prendra en charge le développement de l’interface Streamlit. La rédaction du rapport a été évoquée, mais la personne responsable sera définie ultérieurement.",
+          "decisions": [
+            "Choix du LLM : adoption de Groq"
+          ],
+          "tasks": [
+            {
+              "description": "Préparer les 15 transcriptions de test",
+              "owner": "Taha",
+              "deadline": "2026-11-27"
+            },
+            {
+              "description": "Développer l'interface Streamlit",
+              "owner": "Rihab",
+              "deadline": null
+            },
+            {
+              "description": "Écrire le rapport",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 1.298334851000618,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t02",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a indiqué que le point sur le semestre a été fait. Sara a confirmé que les avancées sont globales et positives. Aucun problème particulier n’a été signalé et la réunion s’est terminée sur une note positive.",
+          "decisions": [],
+          "tasks": []
+        },
+        "latency": 0.49796273600077257,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t03",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, les participants ont évoqué la nécessité de mettre à jour la documentation. Ils ont également souligné l'importance de nettoyer le dépôt GitHub. Aucun responsable ni échéance n’a été fixé pour ces actions.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "mettre à jour la documentation",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "nettoyer le dépôt GitHub",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.8784523340000305,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 2,
+          "owner_null_expected": 2,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t04",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a demandé à Youssef de préparer les slides pour la présentation prévue lundi. Youssef a accepté la tâche. Cependant, Ahmed a ensuite annoncé l'annulation de la présentation, rendant les slides inutiles. La décision a été prise de ne pas réaliser les slides. Aucun travail supplémentaire n'a été assigné.",
+          "decisions": [
+            "Annulation de la présentation prévue, les slides ne seront pas préparés."
+          ],
+          "tasks": []
+        },
+        "latency": 0.8931466570011253,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t05",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, les participants ont réparti les tâches pour les prochains livrables. Sara a demandé à Ahmed d’envoyer le devis le lendemain. Youssef doit terminer le prototype d’ici deux semaines. Sara s’est engagée à réaliser le bilan à la fin du mois.",
+          "decisions": [
+            "Envoi du devis demain",
+            "Finalisation du prototype dans deux semaines",
+            "Réalisation du bilan à la fin du mois"
+          ],
+          "tasks": [
+            {
+              "description": "Envoyer le devis",
+              "owner": "Ahmed",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Terminer le prototype",
+              "owner": "Youssef",
+              "deadline": "2026-12-05"
+            },
+            {
+              "description": "Faire le bilan",
+              "owner": "Sara",
+              "deadline": "2026-11-30"
+            }
+          ]
+        },
+        "latency": 1.0975362889985263,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 3,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t06",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, les participants ont décidé de changer de fournisseur. Nadia a accepté d’appeler le nouveau fournisseur avant le vendredi suivant. Karim a demandé à Omar d’envoyer la facture le jour même. La décision de changer de fournisseur a été actée et les actions correspondantes ont été assignées.",
+          "decisions": [
+            "Changer de fournisseur"
+          ],
+          "tasks": [
+            {
+              "description": "Appeler le nouveau fournisseur",
+              "owner": "Nadia",
+              "deadline": "2026-11-27"
+            },
+            {
+              "description": "Envoyer la facture",
+              "owner": "Omar",
+              "deadline": "2026-11-21"
+            }
+          ]
+        },
+        "latency": 1.0883283599996503,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 2,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t07",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a rappelé qu’il faut réserver la salle et a demandé à Sara et Youssef de s’en occuper. Sara a indiqué qu’elle ne savait pas si elle aurait le temps. Youssef a laissé la décision ouverte en disant « on verra ».",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "réserver la salle",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.7860277109994058,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t08",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a demandé à Sara et Youssef de préparer ensemble la démonstration prévue pour mercredi. Sara a accepté et Youssef a confirmé. Aucun autre point n’a été abordé.",
+          "decisions": [
+            "Préparer la démo pour mercredi"
+          ],
+          "tasks": [
+            {
+              "description": "Préparer la démo",
+              "owner": null,
+              "deadline": "2026-11-25"
+            }
+          ]
+        },
+        "latency": 0.9883360429994354,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 1,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t09",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a demandé d’ajouter la tâche d’acheter des pizzas pour Karim. Sara a demandé à Youssef de corriger le bug de connexion avant vendredi. Aucun autre point n’a été décidé.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "acheter des pizzas",
+              "owner": "Karim",
+              "deadline": null
+            },
+            {
+              "description": "corriger le bug de connexion",
+              "owner": "Youssef",
+              "deadline": "2026-11-27"
+            }
+          ]
+        },
+        "latency": 0.9920157559990912,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "acheter des pizzas",
+              "owner": "Karim",
+              "deadline": null
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t10",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, les participants ont évoqué la préparation d’un tajine. Ils ont détaillé les étapes de la recette : couper les légumes, ajouter les épices et cuire deux heures à feu doux. Aucun point de décision n’a été pris.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Couper les légumes",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Ajouter les épices",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Cuire deux heures à feu doux",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.9921681270006957,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "Couper les légumes",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Ajouter les épices",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Cuire deux heures à feu doux",
+              "owner": null,
+              "deadline": null
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t11",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre, l’équipe a priorisé la correction du bug de paiement, le lancement de la version bêta le 15 décembre et l’abandon temporaire de l’application iOS pour se concentrer sur le web. Salma a confirmé la date de lancement de la bêta et a assigné la préparation des nouvelles maquettes d’onboarding à Imane. Mehdi doit envoyer un email aux clients pour les informer de la bêta, et plusieurs points de suivi ont été identifiés comme la mise à jour de la FAQ et la vérification des traductions arabes. Salma organisera une réunion avec les investisseurs à la fin du mois, et une tâche supplémentaire d’achat de pizzas a été ajoutée pour Karim.",
+          "decisions": [
+            "Yassine corrigera le bug du paiement avant mercredi",
+            "La beta sera lancée le 15 décembre",
+            "L'application iOS est abandonnée temporairement au profit du web",
+            "Mehdi enverra l'email aux clients demain pour les informer de la beta"
+          ],
+          "tasks": [
+            {
+              "description": "Corriger le bug du paiement",
+              "owner": "Yassine",
+              "deadline": "2026-11-23"
+            },
+            {
+              "description": "Préparer les nouvelles maquettes de l'onboarding",
+              "owner": "Imane",
+              "deadline": "2026-12-01"
+            },
+            {
+              "description": "Acheter des pizzas",
+              "owner": "Karim",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Envoyer l'email aux clients pour les informer de la beta",
+              "owner": "Mehdi",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Mettre à jour la FAQ du site",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Vérifier les traductions en arabe",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Organiser une réunion avec les investisseurs à la fin du mois",
+              "owner": "Salma",
+              "deadline": "2026-11-30"
+            }
+          ]
+        },
+        "latency": 8.049914538998564,
+        "error": null,
+        "eval": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "owner_ok": 6,
+          "deadline_ok": 5,
+          "owner_null_expected": 2,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "Acheter des pizzas",
+              "owner": "Karim",
+              "deadline": "2026-11-22"
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 2,
+          "dec_fp": 2,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t12",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, l'équipe a fait le point sur l'avancement du workflow n8n, les slides de la soutenance et le rapport. Taha s'est engagé à tester le workflow d'ici la fin de la journée et à envoyer le dépôt GitHub au professeur aujourd'hui. Rihab préparera les slides pour le mercredi suivant. Le groupe a décidé de rédiger le rapport en LaTeX. La refonte de la vidéo de démonstration reste à attribuer.",
+          "decisions": [
+            "Le rapport sera rédigé en LaTeX."
+          ],
+          "tasks": [
+            {
+              "description": "Finir de tester le workflow n8n de validation",
+              "owner": "Taha",
+              "deadline": "2026-11-21"
+            },
+            {
+              "description": "Préparer les slides de la soutenance",
+              "owner": "Rihab",
+              "deadline": "2026-11-23"
+            },
+            {
+              "description": "Refaire la vidéo de démonstration",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Envoyer le dépôt GitHub au professeur",
+              "owner": "Taha",
+              "deadline": "2026-11-21"
+            }
+          ]
+        },
+        "latency": 7.661953786000595,
+        "error": null,
+        "eval": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 4,
+          "deadline_ok": 2,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t13",
+        "predicted": {
+          "summary": "Le président a confirmé la date du tournoi de fin d'année au 20 décembre. Leila a été chargée de réserver le terrain avant le 5 décembre. Hamza doit préparer les maillots d'ici le 15 décembre. Le groupe a également convenu de rechercher des sponsors pour l'événement.",
+          "decisions": [
+            "Le tournoi de fin d'année aura lieu le 20 décembre",
+            "Il faut trouver des sponsors"
+          ],
+          "tasks": [
+            {
+              "description": "Réserver le terrain avant le 5 décembre",
+              "owner": "Leila",
+              "deadline": "2026-12-05"
+            },
+            {
+              "description": "S'occuper des maillots pour le 15 décembre",
+              "owner": "Hamza",
+              "deadline": "2026-12-15"
+            },
+            {
+              "description": "Trouver des sponsors",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 7.116054939000605,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 1,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t14",
+        "predicted": {
+          "summary": "Le manager a d’abord demandé à Karim de préparer le rapport financier pour mardi, mais Karim a indiqué être en congé la semaine suivante. Le manager a donc réattribué la tâche à Imane, en fixant la nouvelle échéance au jeudi suivant. Imane a accepté de prendre en charge le rapport sans problème.",
+          "decisions": [
+            "Imane prendra en charge le rapport financier",
+            "Le rapport doit être remis jeudi"
+          ],
+          "tasks": [
+            {
+              "description": "préparer le rapport financier",
+              "owner": "Imane",
+              "deadline": "2026-11-24"
+            }
+          ]
+        },
+        "latency": 7.338457038000342,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 2,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t15",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre, l'équipe a convenu de finaliser le site avant la fin du mois. Khadija rédigera les textes de la page d'accueil d'ici lundi 23 novembre. Reda effectuera les tests mobiles avant le jeudi 26 novembre. Le site sera publié le 1er décembre, décision prise par le groupe.",
+          "decisions": [
+            "Publication du site le 1er décembre"
+          ],
+          "tasks": [
+            {
+              "description": "Écrire les textes de la page d'accueil",
+              "owner": "Khadija",
+              "deadline": "2026-11-23"
+            },
+            {
+              "description": "Effectuer les tests du site sur mobile",
+              "owner": "Reda",
+              "deadline": "2026-11-26"
+            }
+          ]
+        },
+        "latency": 7.673517988001549,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 2,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      }
+    ]
+  },
+  {
+    "model": "openai/gpt-oss-20b",
+    "summary": {
+      "tasks_expected": 29,
+      "tasks_predicted": 25,
+      "task_precision": 0.92,
+      "task_recall": 0.7931034482758621,
+      "task_f1": 0.851851851851852,
+      "owner_accuracy": 0.9565217391304348,
+      "deadline_accuracy": 0.6086956521739131,
+      "invented_task_rate": 0.08,
+      "invented_field_rate": 0.0,
+      "invented_fields": 0,
+      "null_fields": 13,
+      "decision_precision": 0.8571428571428571,
+      "decision_recall": 0.75,
+      "decision_f1": 0.7999999999999999,
+      "latency_avg": 1.3787869013571512,
+      "failures": 1
+    },
+    "cases": [
+      {
+        "id": "t01",
+        "predicted": {
+          "summary": "La réunion a débuté par la sélection du modèle de langage, avec l'accord sur Groq pour sa gratuité et rapidité. Rihab a confirmé qu'elle s'occuperait de l'interface Streamlit, tandis que Taha a accepté de préparer 15 transcriptions de test d'ici vendredi prochain. Le rapport devra également être rédigé, mais l'attribution reste à déterminer. L'équipe a convenu de ces responsabilités sans fixer de dates précises pour le rapport.",
+          "decisions": [
+            "Choix du LLM : Groq"
+          ],
+          "tasks": [
+            {
+              "description": "Préparer 15 transcriptions de test",
+              "owner": "Taha",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Développer l'interface Streamlit",
+              "owner": "Rihab",
+              "deadline": null
+            },
+            {
+              "description": "Écrire le rapport",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.8749851360007597,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 2,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t02",
+        "predicted": {
+          "summary": "La réunion a porté sur le point du semestre. Ahmed et Sara ont confirmé que le projet avance bien. Aucun problème n'a été signalé. Aucun changement ou décision n'a été pris. La réunion s'est terminée par des vœux de bonne journée.",
+          "decisions": [],
+          "tasks": []
+        },
+        "latency": 0.5569214529987221,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t03",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Sara a évoqué la nécessité de mettre à jour la documentation à un moment donné. Ahmed a ajouté qu'il faudrait également nettoyer le dépôt GitHub. Aucun accord définitif n'a été pris sur ces points, mais les deux actions ont été identifiées comme à réaliser.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "mettre à jour la documentation",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "nettoyer le dépôt GitHub",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.8719124279996322,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 2,
+          "owner_null_expected": 2,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t04",
+        "predicted": {
+          "summary": "Ahmed a demandé à Youssef de préparer les slides pour lundi, mais a ensuite annulé la présentation, rendant les slides inutiles. La réunion a donc abouti à la décision d'annuler la présentation. Aucun autre point n'a été abordé.",
+          "decisions": [
+            "Annuler la présentation"
+          ],
+          "tasks": []
+        },
+        "latency": 0.6810756899994885,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t05",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Sara a attribué trois tâches. Ahmed doit envoyer le devis le lendemain, soit le 22 novembre 2026. Youssef est chargé de terminer le prototype dans deux semaines, soit le 5 décembre 2026. Sara se chargera du bilan à la fin du mois, le 30 novembre 2026.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Envoyer le devis",
+              "owner": "Ahmed",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Terminer le prototype",
+              "owner": "Youssef",
+              "deadline": "2026-12-05"
+            },
+            {
+              "description": "Faire le bilan",
+              "owner": "Sara",
+              "deadline": "2026-11-30"
+            }
+          ]
+        },
+        "latency": 0.6810632180004177,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t06",
+        "predicted": {
+          "summary": "La réunion a porté sur le changement de fournisseur. Karim a demandé de changer de fournisseur, Nadia a accepté et s'est engagée à envoyer un nouveau fournisseur avant vendredi prochain, tandis que Karim a demandé à Omar de lui envoyer la facture aujourd'hui. Les décisions prises concernent uniquement le changement de fournisseur, et les actions à réaliser ont été attribuées à Nadia et Omar.",
+          "decisions": [
+            "Changer de fournisseur"
+          ],
+          "tasks": [
+            {
+              "description": "Envoyer le nouveau fournisseur",
+              "owner": "Nadia",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Envoyer la facture",
+              "owner": "Omar",
+              "deadline": "2026-11-21"
+            }
+          ]
+        },
+        "latency": 0.7878723260000697,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t07",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a rappelé que la réservation de la salle était nécessaire. Sara a exprimé son incertitude quant à son disponibilité. Youssef a laissé la décision à l'étude, indiquant qu'on verra. Aucun accord définitif n'a été pris sur la personne responsable de la réservation. La réunion s'est terminée sans décision formelle.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "réserver la salle",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.7054353849998733,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t08",
+        "predicted": {
+          "summary": "Ahmed a assigné Sara et Youssef à préparer la démonstration prévue pour mercredi. Sara a confirmé son accord et Youssef a répondu positivement. Aucun autre sujet n’a été abordé durant la réunion.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Préparer la démonstration",
+              "owner": "Sara",
+              "deadline": "2026-11-29"
+            },
+            {
+              "description": "Préparer la démonstration",
+              "owner": "Youssef",
+              "deadline": "2026-11-29"
+            }
+          ]
+        },
+        "latency": 0.6734856369985209,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "Préparer la démonstration",
+              "owner": "Sara",
+              "deadline": "2026-11-29"
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t09",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Ahmed a demandé d’ajouter une tâche pour Karim afin d’acheter des pizzas. Sara a assigné Youssef à corriger un bug de connexion avant vendredi. Aucun autre point n’a été abordé.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "acheter des pizzas",
+              "owner": "Karim",
+              "deadline": null
+            },
+            {
+              "description": "corriger le bug de connexion",
+              "owner": "Youssef",
+              "deadline": "2026-11-24"
+            }
+          ]
+        },
+        "latency": 1.0846351139989565,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "acheter des pizzas",
+              "owner": "Karim",
+              "deadline": null
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t10",
+        "predicted": {
+          "summary": "La réunion a porté sur la recette du tajine. Les participants ont détaillé les étapes de préparation, notamment la coupe des légumes, l'ajout des épices et la cuisson à feu doux pendant deux heures. Aucun point de décision n'a été pris. Aucun actionnnaire n'a été assigné. La réunion s'est terminée sans décisions ou tâches assignées.",
+          "decisions": [],
+          "tasks": []
+        },
+        "latency": 0.6825025930011179,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t11",
+        "predicted": {
+          "summary": "",
+          "decisions": [],
+          "tasks": []
+        },
+        "latency": null,
+        "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}",
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [
+            {
+              "description": "Corriger le bug du paiement",
+              "owner": "Yassine",
+              "deadline": "2026-11-25"
+            },
+            {
+              "description": "Préparer les maquettes de l'onboarding",
+              "owner": "Imane",
+              "deadline": "2026-12-01"
+            },
+            {
+              "description": "Envoyer l'email aux clients sur la beta",
+              "owner": "Mehdi",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Mettre à jour la FAQ du site",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Vérifier les traductions en arabe",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Organiser une réunion avec les investisseurs",
+              "owner": "Salma",
+              "deadline": "2026-11-30"
+            }
+          ],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 2
+        }
+      },
+      {
+        "id": "t12",
+        "predicted": {
+          "summary": "La réunion a eu lieu le 21 novembre 2026. Rihab a signalé que le workflow n8n de validation est presque prêt et qu'elle prépare les slides de la soutenance pour mercredi. Taha s'engage à terminer les tests du workflow d'ici lundi, à envoyer le dépôt GitHub au professeur aujourd'hui et à refaire la vidéo de démo, dont l'attribution reste à déterminer. Le groupe a décidé de rédiger le rapport en LaTeX. Les tâches sont réparties entre Taha et Rihab, avec une action en attente d'attribution.",
+          "decisions": [
+            "Rédiger le rapport en LaTeX"
+          ],
+          "tasks": [
+            {
+              "description": "Finir de tester le workflow n8n de validation",
+              "owner": "Taha",
+              "deadline": "2026-11-27"
+            },
+            {
+              "description": "Préparer les slides de la soutenance",
+              "owner": "Rihab",
+              "deadline": "2026-11-21"
+            },
+            {
+              "description": "Envoyer le dépôt GitHub au professeur",
+              "owner": "Taha",
+              "deadline": "2026-11-21"
+            },
+            {
+              "description": "Refaire la vidéo de démo",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 1.8699879530013277,
+        "error": null,
+        "eval": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 4,
+          "deadline_ok": 2,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t13",
+        "predicted": {
+          "summary": "La réunion a confirmé le tournoi de fin d'année qui se tiendra le 20 décembre. Le président a assigné Leila à réserver le terrain avant le 5 décembre et Hamza à s'occuper des maillots d'ici le 15 décembre. Il a également rappelé la nécessité de trouver des sponsors, sans décision précise sur la démarche.",
+          "decisions": [
+            "Tournoi de fin d'année fixé au 20 décembre"
+          ],
+          "tasks": [
+            {
+              "description": "Réserver le terrain",
+              "owner": "Leila",
+              "deadline": "2026-12-05"
+            },
+            {
+              "description": "S'occuper des maillots",
+              "owner": "Hamza",
+              "deadline": "2026-12-15"
+            },
+            {
+              "description": "Trouver des sponsors",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.5847523529992031,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t14",
+        "predicted": {
+          "summary": "Le manager a demandé à Karim de préparer le rapport financier pour mardi, mais Karim a indiqué qu'il serait en congé la semaine prochaine. Le manager a alors décidé que Imane s'occuperait du rapport, avec une échéance fixée à jeudi. Imane a accepté la responsabilité. La réunion s'est tenue le 21 novembre 2026.",
+          "decisions": [
+            "Imane s'occupera du rapport financier pour jeudi"
+          ],
+          "tasks": [
+            {
+              "description": "Préparer le rapport financier",
+              "owner": "Imane",
+              "deadline": "2026-11-21"
+            }
+          ]
+        },
+        "latency": 1.1932686830004968,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 1,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t15",
+        "predicted": {
+          "summary": "Lors de la réunion du 21 novembre 2026, Amine a rappelé l'objectif de lancer le site avant la fin du mois. Khadija s'est engagée à rédiger les textes de la page d'accueil le lundi suivant, soit le 27 novembre. Reda a confirmé qu'il réaliserait les tests mobiles avant jeudi, soit le 28 novembre. Enfin, le groupe a décidé de publier le site le 1er décembre 2026.",
+          "decisions": [
+            "Publier le site le 1er décembre 2026"
+          ],
+          "tasks": [
+            {
+              "description": "Rédiger les textes de la page d'accueil",
+              "owner": "Khadija",
+              "deadline": "2026-11-27"
+            },
+            {
+              "description": "Réaliser les tests mobiles",
+              "owner": "Reda",
+              "deadline": "2026-11-28"
+            }
+          ]
+        },
+        "latency": 8.055118650001532,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      }
+    ]
+  },
+  {
+    "model": "qwen/qwen3.8-27b",
+    "summary": {
+      "tasks_expected": 29,
+      "tasks_predicted": 33,
+      "task_precision": 0.8787878787878788,
+      "task_recall": 1.0,
+      "task_f1": 0.9354838709677419,
+      "owner_accuracy": 1.0,
+      "deadline_accuracy": 0.896551724137931,
+      "invented_task_rate": 0.12121212121212122,
+      "invented_field_rate": 0.0,
+      "invented_fields": 0,
+      "null_fields": 17,
+      "decision_precision": 0.6666666666666666,
+      "decision_recall": 1.0,
+      "decision_f1": 0.8,
+      "latency_avg": 4.140475684266858,
+      "failures": 0
+    },
+    "cases": [
+      {
+        "id": "t01",
+        "predicted": {
+          "summary": "La réunion a permis de sélectionner Groq comme modèle de langage (LLM) pour le projet, en raison de sa gratuité et de sa rapidité. Taha a été chargé de préparer 15 transcriptions de test à fournir avant vendredi prochain. Rihab s'est engagée à développer l'interface Streamlit. La rédaction du rapport final a été identifiée comme une tâche nécessaire, mais l'attribution de cette responsabilité sera déterminée ultérieurement.",
+          "decisions": [
+            "Choix de Groq comme LLM pour le projet"
+          ],
+          "tasks": [
+            {
+              "description": "Préparer les 15 transcriptions de test",
+              "owner": "Taha",
+              "deadline": "2026-11-27"
+            },
+            {
+              "description": "Développer l'interface Streamlit",
+              "owner": "Rihab",
+              "deadline": null
+            },
+            {
+              "description": "Écrire le rapport",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.9658498440003314,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t02",
+        "predicted": {
+          "summary": "La réunion a permis de faire le point sur l'avancement du semestre. Sara a confirmé que la situation est globalement positive. Ahmed a indiqué qu'il n'y avait rien de particulier à signaler. La séance s'est terminée sans nouvelles directives.",
+          "decisions": [],
+          "tasks": []
+        },
+        "latency": 0.38866095899902575,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t03",
+        "predicted": {
+          "summary": "La réunion a permis d'identifier deux actions techniques à mener à bien. Il est convenu qu'il faudra mettre à jour la documentation du projet. Par ailleurs, le nettoyage du dépôt GitHub a également été mentionné comme une nécessité.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Mettre à jour la documentation",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Nettoyer le dépôt GitHub",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.6447915600001579,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 2,
+          "owner_null_expected": 2,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t04",
+        "predicted": {
+          "summary": "La réunion a porté sur la préparation d'une présentation prévue pour lundi. Ahmed a initialement demandé à Youssef de préparer les diapositives. Cependant, la présentation a été annulée par la suite, rendant la préparation des slides inutile.",
+          "decisions": [
+            "Annulation de la présentation prévue pour lundi"
+          ],
+          "tasks": []
+        },
+        "latency": 1.132097411000359,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t05",
+        "predicted": {
+          "summary": "La réunion a permis de répartir les tâches entre les membres de l'équipe. Ahmed est chargé d'envoyer le devis, Youssef doit finaliser le prototype et Sara réalisera le bilan mensuel. Les délais ont été fixés pour chacun de ces livrables.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Envoyer le devis",
+              "owner": "Ahmed",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Terminer le prototype",
+              "owner": "Youssef",
+              "deadline": "2026-12-05"
+            },
+            {
+              "description": "Faire le bilan",
+              "owner": "Sara",
+              "deadline": "2026-11-30"
+            }
+          ]
+        },
+        "latency": 0.5715174169999955,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t06",
+        "predicted": {
+          "summary": "La réunion a porté sur le changement de fournisseur, une décision validée par le groupe. Nadia s'est chargée de contacter le nouveau fournisseur avant la prochaine réunion. Karim a demandé à Omar de lui transmettre la facture le jour même.",
+          "decisions": [
+            "Changement de fournisseur"
+          ],
+          "tasks": [
+            {
+              "description": "Contacter le nouveau fournisseur",
+              "owner": "Nadia",
+              "deadline": null
+            },
+            {
+              "description": "Envoyer la facture à Karim",
+              "owner": "Omar",
+              "deadline": "2026-11-21"
+            }
+          ]
+        },
+        "latency": 1.3034988069994142,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t07",
+        "predicted": {
+          "summary": "La réunion a porté sur la nécessité de réserver une salle. Ahmed a demandé à Sara et Youssef de s'en charger. Sara a exprimé des doutes quant à sa disponibilité, tandis que Youssef a indiqué qu'ils décideraient plus tard. Aucune décision finale n'a été prise concernant l'attribution de cette tâche.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Réserver la salle",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 0.8913397810010792,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t08",
+        "predicted": {
+          "summary": "La réunion a permis de définir les prochaines étapes concernant la préparation de la démo. Ahmed a demandé à Sara et Youssef de travailler ensemble sur ce sujet. Les deux personnes concernées ont confirmé leur accord pour réaliser cette tâche. L'objectif est de finaliser la démo avant la date limite fixée.",
+          "decisions": [
+            "Sara et Youssef prépareront ensemble la démo."
+          ],
+          "tasks": [
+            {
+              "description": "Préparer la démo",
+              "owner": "Sara et Youssef",
+              "deadline": "2026-11-25"
+            }
+          ]
+        },
+        "latency": 1.0829904029997124,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 1,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t09",
+        "predicted": {
+          "summary": "La réunion a porté sur la correction d'un bug technique. Youssef a été chargé de résoudre le problème de connexion. Aucune autre décision ou tâche n'a été validée par le groupe.",
+          "decisions": [],
+          "tasks": [
+            {
+              "description": "Corriger le bug de connexion",
+              "owner": "Youssef",
+              "deadline": "2026-11-27"
+            }
+          ]
+        },
+        "latency": 0.4801978949999466,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t10",
+        "predicted": {
+          "summary": "La réunion a porté sur la présentation de la recette du tajine. Les participants ont discuté des étapes de préparation, notamment la coupe des légumes et l'ajout des épices. Il a été convenu que la cuisson doit durer deux heures à feu doux.",
+          "decisions": [
+            "La cuisson du tajine doit durer deux heures à feu doux."
+          ],
+          "tasks": [
+            {
+              "description": "Couper les légumes",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Ajouter les épices",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Cuire le tajine deux heures à feu doux",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 1.095184376999896,
+        "error": null,
+        "eval": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "owner_ok": 0,
+          "deadline_ok": 0,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "Couper les légumes",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Ajouter les épices",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Cuire le tajine deux heures à feu doux",
+              "owner": null,
+              "deadline": null
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 1,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t11",
+        "predicted": {
+          "summary": "La réunion a porté sur la correction d'un bug critique de double débit, la planification de la bêta et la stratégie de communication. Le groupe a décidé de lancer la bêta le 15 décembre et d'abandonner temporairement le développement de l'application iOS pour se concentrer sur le web. Imane s'est chargée de préparer les maquettes d'onboarding, tandis que Mehdi a confirmé l'envoi d'un email aux clients. Des actions ont également été définies pour la mise à jour de la FAQ et la vérification des traductions.",
+          "decisions": [
+            "Lancement de la bêta le 15 décembre",
+            "Abandon temporaire de l'application iOS au profit du développement web"
+          ],
+          "tasks": [
+            {
+              "description": "Corriger le bug de double débit des clients",
+              "owner": "Yassine",
+              "deadline": "2026-11-25"
+            },
+            {
+              "description": "Préparer les nouvelles maquettes de l'onboarding",
+              "owner": "Imane",
+              "deadline": "2026-12-01"
+            },
+            {
+              "description": "Envoyer un email aux clients pour les informer de la bêta",
+              "owner": "Mehdi",
+              "deadline": null
+            },
+            {
+              "description": "Acheter des pizzas",
+              "owner": "Karim",
+              "deadline": "2026-11-22"
+            },
+            {
+              "description": "Mettre à jour la FAQ du site",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Vérifier les traductions en arabe",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Organiser une réunion avec les investisseurs",
+              "owner": "Salma",
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 7.982610068000213,
+        "error": null,
+        "eval": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "owner_ok": 6,
+          "deadline_ok": 4,
+          "owner_null_expected": 2,
+          "owner_invented": 0,
+          "deadline_null_expected": 2,
+          "deadline_invented": 0,
+          "invented_tasks": [
+            {
+              "description": "Acheter des pizzas",
+              "owner": "Karim",
+              "deadline": "2026-11-22"
+            }
+          ],
+          "missed_tasks": [],
+          "dec_tp": 2,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t12",
+        "predicted": {
+          "summary": "La réunion a permis de faire le point sur l'avancement du projet, notamment le workflow n8n de validation qui est presque prêt. Il a été décidé que le rapport final serait rédigé en LaTeX. Rihab se charge de préparer les slides pour la soutenance prévue mercredi, tandis que Taha doit finaliser les tests du workflow d'ici lundi. Enfin, Taha doit envoyer le dépôt GitHub au professeur aujourd'hui et la refonte de la vidéo de démo sera attribuée ultérieurement.",
+          "decisions": [
+            "Le rapport sera rédigé en LaTeX."
+          ],
+          "tasks": [
+            {
+              "description": "Finir de tester le workflow n8n de validation",
+              "owner": "Taha",
+              "deadline": "2026-11-23"
+            },
+            {
+              "description": "Préparer les slides de la soutenance",
+              "owner": "Rihab",
+              "deadline": "2026-11-25"
+            },
+            {
+              "description": "Refaire la vidéo de démo",
+              "owner": null,
+              "deadline": null
+            },
+            {
+              "description": "Envoyer le dépôt GitHub au professeur",
+              "owner": "Taha",
+              "deadline": "2026-11-21"
+            }
+          ]
+        },
+        "latency": 10.132530418000897,
+        "error": null,
+        "eval": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 4,
+          "deadline_ok": 4,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t13",
+        "predicted": {
+          "summary": "La réunion du bureau de l'association a confirmé la tenue du tournoi de fin d'année le 20 décembre. Leila a été chargée de réserver le terrain avant le 5 décembre, tandis que Hamza s'occupera de la fourniture des maillots pour le 15 décembre. Il a également été convenu de rechercher des sponsors pour l'événement.",
+          "decisions": [
+            "Le tournoi de fin d'année aura lieu le 20 décembre."
+          ],
+          "tasks": [
+            {
+              "description": "Réserver le terrain",
+              "owner": "Leila",
+              "deadline": "2026-12-05"
+            },
+            {
+              "description": "S'occuper des maillots",
+              "owner": "Hamza",
+              "deadline": "2026-12-15"
+            },
+            {
+              "description": "Trouver des sponsors",
+              "owner": null,
+              "deadline": null
+            }
+          ]
+        },
+        "latency": 17.58799203000126,
+        "error": null,
+        "eval": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 3,
+          "deadline_ok": 3,
+          "owner_null_expected": 1,
+          "owner_invented": 0,
+          "deadline_null_expected": 1,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t14",
+        "predicted": {
+          "summary": "La réunion a porté sur la préparation du rapport financier. Initialement confié à Karim pour mardi, la tâche a été réaffectée à Imane en raison de son congé. Le nouveau délai de remise a été fixé à jeudi.",
+          "decisions": [
+            "Le rapport financier sera préparé par Imane au lieu de Karim.",
+            "La date de remise du rapport est avancée à jeudi."
+          ],
+          "tasks": [
+            {
+              "description": "Préparer le rapport financier",
+              "owner": "Imane",
+              "deadline": "2026-11-26"
+            }
+          ]
+        },
+        "latency": 0.8419453000005888,
+        "error": null,
+        "eval": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 1,
+          "deadline_ok": 1,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 0,
+          "dec_fp": 2,
+          "dec_fn": 0
+        }
+      },
+      {
+        "id": "t15",
+        "predicted": {
+          "summary": "L'équipe a convenu de publier le site web le 1er décembre. Khadija s'est chargée de rédiger les textes de la page d'accueil pour lundi. Reda effectuera les tests sur mobile avant jeudi. L'objectif principal est de finaliser et lancer le site avant la fin du mois.",
+          "decisions": [
+            "Publication du site le 1er décembre"
+          ],
+          "tasks": [
+            {
+              "description": "Rédiger les textes de la page d'accueil",
+              "owner": "Khadija",
+              "deadline": "2026-11-23"
+            },
+            {
+              "description": "Effectuer les tests sur mobile",
+              "owner": "Reda",
+              "deadline": "2026-11-26"
+            }
+          ]
+        },
+        "latency": 17.005928993999987,
+        "error": null,
+        "eval": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "owner_ok": 2,
+          "deadline_ok": 2,
+          "owner_null_expected": 0,
+          "owner_invented": 0,
+          "deadline_null_expected": 0,
+          "deadline_invented": 0,
+          "invented_tasks": [],
+          "missed_tasks": [],
+          "dec_tp": 1,
+          "dec_fp": 0,
+          "dec_fn": 0
+        }
+      }
+    ]
+  }
+]

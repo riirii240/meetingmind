@@ -14,3 +14,5 @@ plotly
 PyJWT
 pwdlib[argon2]
 python-multipart
+streamlit-option-menu
+pytest
