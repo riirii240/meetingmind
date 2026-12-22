@@ -95,3 +95,16 @@ def test_admin_ne_peut_pas_se_retirer_admin(client, admin_headers):
 def test_stats(client, admin_headers):
     s = client.get("/stats", headers=admin_headers).json()
     assert s["meetings"]["total"] >= 1 and s["tasks"]["total"] >= 4
+
+
+def test_homonyme_ne_voit_pas_les_taches_des_autres(client, member_headers):
+    """Un nouveau compte avec le même prénom ne doit pas voir ni modifier les tâches d'un autre."""
+    client.post("/auth/register", json={"name": "Rihab", "email": "autre.rihab@test.ma",
+                                        "password": "motdepasse1"})
+    token = client.post("/auth/login", data={"username": "autre.rihab@test.ma",
+                                             "password": "motdepasse1"}).json()["access_token"]
+    intrus = {"Authorization": f"Bearer {token}"}
+    assert client.get("/tasks/me", headers=intrus).json() == []
+    tache_de_rihab = client.get("/tasks/me", headers=member_headers).json()[0]
+    r = client.patch(f"/tasks/{tache_de_rihab['id']}/status", headers=intrus, json={"status": "done"})
+    assert r.status_code == 403

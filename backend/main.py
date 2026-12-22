@@ -259,14 +259,13 @@ def task_reminders(days: int = Query(2, ge=0, le=30,
 
 # ---------- Espace membre : mes tâches ----------
 def _owner_params(user: User) -> dict:
-    return {"email": user.email.lower(),
-            "first": user.name.split()[0].lower(),
-            "full": user.name.lower()}
+    return {"email": user.email.lower()}
 
 
-MY_TASK_FILTER = """(LOWER(t.owner_email) = :email
-                    OR LOWER(t.owner) = :first
-                    OR LOWER(t.owner) = :full)"""
+# Une tâche appartient à un membre uniquement par son email (renseigné par
+# l'affectation automatique ou par un admin). Le nom seul ne suffit pas :
+# n'importe qui pourrait créer un compte avec le prénom d'un autre.
+MY_TASK_FILTER = "LOWER(t.owner_email) = :email"
 
 
 @app.get("/tasks/me")
