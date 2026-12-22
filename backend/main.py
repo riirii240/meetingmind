@@ -1,8 +1,9 @@
 
 import time
 from contextlib import asynccontextmanager
+from datetime import date, timedelta
 
-from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, HTTPException, Query, status
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -11,6 +12,7 @@ from auth import router as auth_router
 from db import Base, engine, get_db
 from llm import MODEL, extract_meeting
 from models import User
+from notifications import notify_meeting_validated
 from schemas import MeetingIn, RoleUpdate, StatusUpdate, TaskUpdate, UserResponse
 from security import get_current_user, require_admin
 
@@ -21,7 +23,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="MeetingMind AI", version="0.6", lifespan=lifespan)
+app = FastAPI(title="MeetingMind AI", version="0.7", lifespan=lifespan)
 app.include_router(auth_router)
 
 
@@ -98,8 +100,10 @@ def get_meeting(meeting_id: int, db: Session = Depends(get_db)):
     return {**meeting, "decisions": list(decisions), "tasks": list(tasks)}
 
 
-@app.post("/meetings/{meeting_id}/validate", dependencies=[Depends(require_admin)])
-def validate_meeting(meeting_id: int, db: Session = Depends(get_db)):
+@app.post("/meetings/{meeting_id}/validate")
+def validate_meeting(meeting_id: int,
+                     admin: User = Depends(require_admin),
+                     db: Session = Depends(get_db)):
     res = db.execute(text("UPDATE meetings SET status = 'validated' WHERE id = :id"),
                      {"id": meeting_id})
     if res.rowcount == 0:
@@ -107,7 +111,31 @@ def validate_meeting(meeting_id: int, db: Session = Depends(get_db)):
     db.execute(text("UPDATE tasks SET validated = TRUE WHERE meeting_id = :id"),
                {"id": meeting_id})
     db.commit()
-    return {"ok": True, "meeting_id": meeting_id}
+
+    # Évènement envoyé à n8n (workflow « envoi des tâches par email »)
+    meeting = db.execute(
+        text("SELECT id, title, meeting_date, summary FROM meetings WHERE id = :id"),
+        {"id": meeting_id},
+    ).mappings().first()
+    decisions = db.execute(
+        text("SELECT text FROM decisions WHERE meeting_id = :id"), {"id": meeting_id}
+    ).scalars().all()
+    tasks = db.execute(
+        text("""SELECT id, description, owner, owner_email, deadline, status
+                FROM tasks WHERE meeting_id = :id ORDER BY id"""),
+        {"id": meeting_id},
+    ).mappings().all()
+
+    payload = {
+        "event": "meeting.validated",
+        "validated_by": admin.name,
+        "meeting": {**meeting, "meeting_date": str(meeting["meeting_date"] or "")},
+        "decisions": list(decisions),
+        "tasks": [{**t, "deadline": str(t["deadline"]) if t["deadline"] else None}
+                  for t in tasks],
+    }
+    notified = notify_meeting_validated(payload)
+    return {"ok": True, "meeting_id": meeting_id, "notified": notified}
 
 
 # ---------- Suppression (admin uniquement) ----------
@@ -180,6 +208,32 @@ def stats(db: Session = Depends(get_db)):
         "tasks": {k: int(v or 0) for k, v in dict(t).items()},
         "by_owner": [dict(r) for r in by_owner],
     }
+
+
+# ---------- Rappels d'échéance (appelé par n8n chaque jour) ----------
+@app.get("/tasks/reminders", dependencies=[Depends(require_admin)])
+def task_reminders(days: int = Query(2, ge=0, le=30,
+                                     description="Échéances dans les N prochains jours"),
+                   db: Session = Depends(get_db)):
+    """Tâches validées, non terminées, avec un email, en retard ou proches de l'échéance."""
+    today = date.today()
+    rows = db.execute(text("""
+        SELECT t.id, t.description, t.owner, t.owner_email, t.deadline, t.status,
+               m.title AS meeting_title
+        FROM tasks t JOIN meetings m ON m.id = t.meeting_id
+        WHERE t.validated = TRUE
+          AND t.status <> 'done'
+          AND t.owner_email IS NOT NULL
+          AND t.deadline IS NOT NULL
+          AND t.deadline <= :limit
+        ORDER BY t.deadline
+    """), {"limit": today + timedelta(days=days)}).mappings().all()
+
+    reminders = []
+    for r in rows:
+        d = r["deadline"] if isinstance(r["deadline"], date) else date.fromisoformat(str(r["deadline"]))
+        reminders.append({**r, "deadline": d.isoformat(), "days_left": (d - today).days})
+    return reminders
 
 
 # ---------- Espace membre : mes tâches ----------

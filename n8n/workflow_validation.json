@@ -1,0 +1,81 @@
+{
+  "name": "MeetingMind — Envoi des tâches à la validation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "meetingmind-validation",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "3d44cff4-de93-495d-a5f4-6c078bb6edc9",
+      "name": "Webhook validation",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6326a701-ccb1-486b-bd23-6f2f7e9c9543"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Regroupe les tâches de la réunion validée par personne (1 email par responsable)\nconst body = $input.first().json.body;\nconst m = body.meeting;\nconst esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));\nconst fmt = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('fr-FR') : 'non précisée';\n\nconst byPerson = {};\nfor (const t of body.tasks || []) {\n  if (!t.owner_email) continue;               // pas d'email = pas de notification\n  (byPerson[t.owner_email] ??= { name: t.owner || '', tasks: [] }).tasks.push(t);\n}\n\nconst decisions = (body.decisions || []).map(d => `<li>${esc(d)}</li>`).join('') || '<li>Aucune</li>';\n\nreturn Object.entries(byPerson).map(([email, p]) => {\n  const rows = p.tasks.map(t =>\n    `<li><b>${esc(t.description)}</b> — échéance : ${fmt(t.deadline)}</li>`).join('');\n  return { json: {\n    to: email,\n    subject: `[MeetingMind] ${p.tasks.length} tâche(s) pour toi — ${m.title}`,\n    html: `<p>Bonjour ${esc(p.name)},</p>\n<p>La réunion <b>${esc(m.title)}</b> du ${fmt(m.meeting_date)} vient d'être validée par ${esc(body.validated_by)}.</p>\n<p><b>Tes tâches :</b></p><ul>${rows}</ul>\n<p><b>Décisions prises :</b></p><ul>${decisions}</ul>\n<p><b>Résumé :</b> ${esc(m.summary)}</p>\n<p>👉 <a href=\"http://localhost:8501\">Ouvrir MeetingMind</a> pour suivre tes tâches.</p>`\n  }};\n});"
+      },
+      "id": "4a245bdd-3d20-4a4b-ada1-a9ed2acef9ef",
+      "name": "Préparer les emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "meetingmind@meetingmind.ma",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "5ef813e8-5f91-4507-afe4-8fc35a556499",
+      "name": "Envoyer l'email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook validation": {
+      "main": [
+        [
+          {
+            "node": "Préparer les emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les emails": {
+      "main": [
+        [
+          {
+            "node": "Envoyer l'email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

@@ -1,0 +1,171 @@
+{
+  "name": "MeetingMind — Rappels d'échéance quotidiens",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "d2ab2031-354e-469a-b974-7c721aed909f",
+      "name": "Tous les jours à 8h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/auth/login",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "username",
+              "value": "n8n@meetingmind.ma"
+            },
+            {
+              "name": "password",
+              "value": "REMPLACER_PAR_LE_MOT_DE_PASSE"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "1afa58d0-0017-476e-b49c-4982c20153fe",
+      "name": "Connexion API (JWT)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:8000/tasks/reminders",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "days",
+              "value": "2"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.access_token }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "b0a4d74c-70ad-4d0f-b7e8-3f63f98546c8",
+      "name": "Tâches à rappeler",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Regroupe les tâches à rappeler par personne (1 email par responsable)\nconst esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));\nconst fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('fr-FR');\nconst tasks = $input.all().map(i => i.json).filter(t => t && t.owner_email);\n\nconst byPerson = {};\nfor (const t of tasks) {\n  (byPerson[t.owner_email] ??= { name: t.owner || '', tasks: [] }).tasks.push(t);\n}\n\nreturn Object.entries(byPerson).map(([email, p]) => {\n  const late = p.tasks.some(t => t.days_left < 0);\n  const rows = p.tasks.map(t => {\n    const when = t.days_left < 0 ? `⚠️ en retard de ${-t.days_left} jour(s)`\n               : t.days_left === 0 ? \"📅 à rendre aujourd'hui\"\n               : `⏳ dans ${t.days_left} jour(s)`;\n    return `<li><b>${esc(t.description)}</b> — ${when} (${fmt(t.deadline)}) <i>· ${esc(t.meeting_title)}</i></li>`;\n  }).join('');\n  return { json: {\n    to: email,\n    subject: late ? '[MeetingMind] ⚠️ Tu as des tâches en retard'\n                  : '[MeetingMind] ⏰ Rappel : échéances proches',\n    html: `<p>Bonjour ${esc(p.name)},</p>\n<p>Voici tes tâches à surveiller :</p><ul>${rows}</ul>\n<p>👉 <a href=\"http://localhost:8501\">Mets-les à jour dans MeetingMind</a>.</p>`\n  }};\n});"
+      },
+      "id": "732873f3-db6b-49d6-91db-6e7dafdbc94b",
+      "name": "Préparer les rappels",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "meetingmind@meetingmind.ma",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "04005c7f-53cf-46a7-8de0-f9e136facb7f",
+      "name": "Envoyer l'email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        960,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Tous les jours à 8h": {
+      "main": [
+        [
+          {
+            "node": "Connexion API (JWT)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Connexion API (JWT)": {
+      "main": [
+        [
+          {
+            "node": "Tâches à rappeler",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tâches à rappeler": {
+      "main": [
+        [
+          {
+            "node": "Préparer les rappels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les rappels": {
+      "main": [
+        [
+          {
+            "node": "Envoyer l'email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

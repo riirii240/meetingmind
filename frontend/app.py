@@ -429,8 +429,11 @@ def page_meetings():
                     st.success("Corrections enregistrées.")
             if b2.button("✅ Valider la réunion", type="primary"):
                 if save_all():
-                    api_request("POST", f"/meetings/{mid}/validate")
-                    st.toast("Réunion validée ✅")
+                    r = api_request("POST", f"/meetings/{mid}/validate")
+                    if r.json().get("notified"):
+                        st.toast("Réunion validée ✅ — emails envoyés via n8n 📧")
+                    else:
+                        st.toast("Réunion validée ✅ (n8n injoignable : aucun email envoyé)")
                     st.rerun()
 
     st.divider()
