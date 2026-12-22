@@ -9,3 +9,7 @@ __pycache__/
 # IDE / système
 .vscode/
 .DS_Store
+# Local
+.agents/
+.claude/
+__pycache__/

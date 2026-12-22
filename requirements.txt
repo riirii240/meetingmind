@@ -4,8 +4,13 @@ sqlalchemy
 psycopg2-binary
 python-dotenv
 pydantic
+email-validator
 groq
 streamlit
 requests
 pandas
 pypdf
+plotly
+PyJWT
+pwdlib[argon2]
+python-multipart
