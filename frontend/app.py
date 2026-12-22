@@ -1,4 +1,3 @@
-
 """MeetingMind AI — interface Streamlit (connexion JWT + FastAPI)."""
 import html
 import json
@@ -15,6 +14,13 @@ TIMEOUT = 10            # secondes pour les appels simples
 TIMEOUT_LLM = 180       # l'analyse IA peut être plus longue
 STATUSES = ["todo", "in_progress", "done"]
 STATUS_LABELS = {"todo": "📝 À faire", "in_progress": "⏳ En cours", "done": "✅ Terminé"}
+ASSIGN_LABELS = {
+    "auto": "✅ Auto",
+    "manual": "✋ Manuelle",
+    "ambiguous": "⚠️ Ambigu",
+    "unknown": "❓ Inconnu",
+    "none": "— Aucun",
+}
 STATUS_COLORS = {"📝 À faire": "#F59E0B", "⏳ En cours": "#6366F1", "✅ Terminé": "#10B981"}
 
 EXAMPLE = (
@@ -146,6 +152,19 @@ def to_iso(d):
     if d is None:
         return None
     return d.isoformat() if hasattr(d, "isoformat") else str(d)
+
+
+def assignment_caption(tasks):
+    """Petit résumé : combien de tâches sont reliées à un compte."""
+    if not tasks:
+        return
+    n = len(tasks)
+    linked = sum(1 for t in tasks if t.get("owner_email"))
+    to_check = sum(1 for t in tasks if t.get("assignment") in ("ambiguous", "unknown"))
+    msg = f"🔗 {linked}/{n} tâche(s) reliée(s) à un compte"
+    if to_check:
+        msg += f" · ⚠️ {to_check} à affecter à la main (nom ambigu ou inconnu)"
+    st.caption(msg)
 
 
 def is_admin():
@@ -326,9 +345,14 @@ def page_new_meeting():
     with right:
         st.markdown("**📋 Tâches extraites**")
         if res["tasks"]:
-            st.dataframe(pd.DataFrame(res["tasks"]), hide_index=True, width="stretch",
+            df_new = pd.DataFrame(res["tasks"])
+            df_new["assignment"] = df_new["assignment"].map(ASSIGN_LABELS)
+            st.dataframe(df_new[["description", "owner", "owner_email", "deadline", "assignment"]],
+                         hide_index=True, width="stretch",
                          column_config={"description": "Tâche", "owner": "Responsable",
-                                        "deadline": "Échéance"})
+                                        "owner_email": "Compte", "deadline": "Échéance",
+                                        "assignment": "Affectation"})
+            assignment_caption(res["tasks"])
         else:
             st.info("Aucune tâche détectée.")
 
@@ -387,9 +411,14 @@ def page_meetings():
         if not m["tasks"]:
             st.info("Aucune tâche.")
         else:
-            cols = ["id", "description", "owner", "owner_email", "deadline", "status"]
-            df = pd.DataFrame(m["tasks"])[cols]
+            assignment_caption(m["tasks"])
+            cols = ["id", "description", "owner", "owner_email", "deadline", "status", "assignment"]
+            df = pd.DataFrame(m["tasks"])
+            if "assignment" not in df:
+                df["assignment"] = "none"
+            df = df[cols]
             df["deadline"] = pd.to_datetime(df["deadline"]).dt.date
+            df["assignment"] = df["assignment"].fillna("none").map(ASSIGN_LABELS)
 
             edited = st.data_editor(
                 df,
@@ -405,6 +434,10 @@ def page_meetings():
                     "status": st.column_config.SelectboxColumn(
                         "Statut", options=STATUSES,
                         format_func=lambda s: STATUS_LABELS.get(s, s)),
+                    "assignment": st.column_config.TextColumn(
+                        "Affectation", disabled=True,
+                        help="Auto = relié à un compte par son nom. Laisse l'email vide "
+                             "et corrige le nom pour relancer l'affectation automatique."),
                 },
             )
 

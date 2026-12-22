@@ -1,4 +1,3 @@
-
 import time
 from contextlib import asynccontextmanager
 from datetime import date, timedelta
@@ -8,6 +7,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 import models  # noqa: F401  (enregistre la table users)
+from assignment import MANUAL, NONE, load_people, match_owner
 from auth import router as auth_router
 from db import Base, engine, get_db
 from llm import MODEL, extract_meeting
@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="MeetingMind AI", version="0.7", lifespan=lifespan)
+app = FastAPI(title="MeetingMind AI", version="0.8", lifespan=lifespan)
 app.include_router(auth_router)
 
 
@@ -62,17 +62,26 @@ def create_meeting(meeting: MeetingIn, db: Session = Depends(get_db)):
         db.execute(text("INSERT INTO decisions (meeting_id, text) VALUES (:mid, :t)"),
                    {"mid": meeting_id, "t": d})
 
+    # Affectation automatique : nom détecté par l'IA -> compte MeetingMind
+    people = load_people(db)
+    tasks_out = []
     for t in result.tasks:
+        email, assignment = match_owner(t.owner, people)
         db.execute(
-            text("""INSERT INTO tasks (meeting_id, description, owner, deadline)
-                    VALUES (:mid, :desc, :owner, :deadline)"""),
-            {"mid": meeting_id, "desc": t.description,
-             "owner": t.owner, "deadline": t.deadline},
+            text("""INSERT INTO tasks (meeting_id, description, owner, owner_email, deadline, assignment)
+                    VALUES (:mid, :desc, :owner, :email, :deadline, :assignment)"""),
+            {"mid": meeting_id, "desc": t.description, "owner": t.owner,
+             "email": email, "deadline": t.deadline, "assignment": assignment},
         )
+        tasks_out.append({**t.model_dump(), "owner_email": email, "assignment": assignment})
 
     db.commit()
+    counts = {}
+    for t in tasks_out:
+        counts[t["assignment"]] = counts.get(t["assignment"], 0) + 1
     return {"meeting_id": meeting_id, "model": MODEL, "latency_ms": latency_ms,
-            **result.model_dump()}
+            "summary": result.summary, "decisions": result.decisions,
+            "tasks": tasks_out, "assignment_summary": counts}
 
 
 @app.get("/meetings", dependencies=[Depends(require_admin)])
@@ -161,18 +170,30 @@ def list_tasks(db: Session = Depends(get_db)):
 
 @app.put("/tasks/{task_id}", dependencies=[Depends(require_admin)])
 def update_task(task_id: int, task: TaskUpdate, db: Session = Depends(get_db)):
-    res = db.execute(
+    current = db.execute(text("SELECT owner, owner_email, assignment FROM tasks WHERE id = :id"),
+                         {"id": task_id}).mappings().first()
+    if current is None:
+        raise HTTPException(status_code=404, detail="Tâche introuvable")
+
+    email = str(task.owner_email).lower() if task.owner_email else None
+    if email:
+        # Email saisi par l'admin : on garde le statut s'il n'a pas changé
+        unchanged = email == (current["owner_email"] or "").lower()
+        assignment = current["assignment"] if unchanged else MANUAL
+    else:
+        # Pas d'email : on retente l'affectation à partir du nom
+        email, assignment = match_owner(task.owner, load_people(db)) if task.owner else (None, NONE)
+
+    db.execute(
         text("""UPDATE tasks
                 SET description = :d, owner = :o, owner_email = :e,
-                    deadline = :dl, status = :s
+                    deadline = :dl, status = :s, assignment = :a
                 WHERE id = :id"""),
-        {"d": task.description, "o": task.owner, "e": task.owner_email,
-         "dl": task.deadline, "s": task.status, "id": task_id},
+        {"d": task.description, "o": task.owner, "e": email,
+         "dl": task.deadline, "s": task.status, "a": assignment, "id": task_id},
     )
-    if res.rowcount == 0:
-        raise HTTPException(status_code=404, detail="Tâche introuvable")
     db.commit()
-    return {"ok": True}
+    return {"ok": True, "owner_email": email, "assignment": assignment}
 
 
 # ---------- Statistiques ----------
