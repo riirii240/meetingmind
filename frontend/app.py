@@ -616,9 +616,8 @@ def page_my_space():
     df = load_my_tasks()
     if df.empty:
         st.info("Aucune tâche ne vous est attribuée pour l'instant.")
-        box(f"Les tâches sont reliées à votre compte par votre prénom ({html.escape(first_name)}) "
-            "ou votre email. Si une tâche porte un autre nom, demandez à un administrateur "
-            "d'ajouter votre email.", "Fonctionnement")
+        box("Les tâches sont reliées à votre compte par votre email. Si une tâche vous concerne "
+            "mais ne s'affiche pas, demandez à un administrateur de vous l'affecter.", "Fonctionnement")
         return
 
     kpis([
