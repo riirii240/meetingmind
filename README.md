@@ -32,7 +32,7 @@ Après une réunion, les décisions ne sont pas consignées, les tâches n'ont p
 
 | | Fonctionnalité |
 |---|---|
-| 🤖 | Extraction par LLM (Groq) : résumé, décisions, tâches, dates relatives converties (« vendredi » → `2026-12-25`) |
+| 🤖 | Extraction par LLM (Groq) : résumé, décisions, tâches, dates relatives converties  |
 | 🔗 | Affectation automatique des tâches aux comptes (`auto`, `ambiguous`, `unknown`, `manual`) |
 | ✅ | Vérification, correction et validation par l'administrateur (human-in-the-loop) |
 | 📧 | n8n : email à chaque responsable à la validation + rappels quotidiens à 8h |
